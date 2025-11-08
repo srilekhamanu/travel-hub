@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Hub - Packages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Travel Hub</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html" class="active">Packages</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="packages-page">
+    <h1>Travel Packages</h1>
+
+    <!-- Category Filter Buttons -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="showCategory('budget')">Budget Trips</button>
+        <button class="filter-btn" onclick="showCategory('family')">Family & Group Trips</button>
+        <button class="filter-btn" onclick="showCategory('luxury')">Luxury Trips</button>
+    </div>
+
+    <!-- Budget Trips -->
+<div class="package-container category budget">
+    <div class="package-card">
+        <img src="images/goa-trip.jpg" alt="Goa Budget Trip">
+        <h3>Goa Budget Trip</h3>
+        <p>3 Days Stay + Breakfast + Beach Tour</p>
+        <span>₹6,999 per person</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+        <img src="images/manali-trip.jpg" alt="Manali Budget Trip">
+        <h3>Manali Budget Trip</h3>
+        <p>3 Days Stay + Local Sightseeing</p>
+        <span>₹8,999 per person</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+        <img src="images/kerala-trip.jpg" alt="Kerala Budget Trip">
+        <h3>Kerala Budget Trip</h3>
+        <p>2 Days Houseboat + Greenery Tour</p>
+        <span>₹7,499 per person</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+</div>
+
+<!-- Family Trips -->
+<div class="package-container category family" style="display:none;">
+    <div class="package-card">
+        <img src="images/manali-family.jpg" alt="Manali Family Tour">
+        <h3>Manali Family Tour</h3>
+        <p>5 Days | Hotel + Cab + Snow Point</p>
+        <span>₹19,499 per family</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+        <img src="images/ooty-group.jpg" alt="Ooty Group Package">
+        <h3>Ooty Group Package</h3>
+        <p>4 Days | Tea Gardens + Lakes</p>
+        <span>₹17,799 per group</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+        <img src="images/rajasthan-family.jpg" alt="Rajasthan Family Trip">
+        <h3>Rajasthan Family Trip</h3>
+        <p>5 Days | Desert Camp + Forts</p>
+        <span>₹20,999 per family</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+</div>
+
+<!-- Luxury Trips -->
+<div class="package-container category luxury" style="display:none;">
+    <div class="package-card">
+        <img src="images/maldives-luxury.jpg" alt="Maldives Luxury Trip">
+        <h3>Maldives Luxury Trip</h3>
+        <p>Overwater Villa + Candle Light Dinner</p>
+        <span>₹55,999 per person</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+        <img src="images/kashmir-luxury.jpg" alt="Kashmir Luxury Stay">
+        <h3>Kashmir Luxury Stay</h3>
+        <p>Shikara + Mountain View Suite</p>
+        <span>₹48,999 per person</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+        <img src="images/manali-luxury.jpg" alt="Manali Luxury Escape">
+        <h3>Manali Luxury Escape</h3>
+        <p>5 Star Resort + Spa + Valley View</p>
+        <span>₹24,999 per person</span>
+        <button onclick="window.location.href='booking.html'">Book Now</button>
+    </div>
+</div>
+
+</section>
+
+<script>
+function showCategory(category) {
+    document.querySelectorAll('.category').forEach(c => c.style.display = 'none');
+    document.querySelector('.' + category).style.display = 'flex';
+
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

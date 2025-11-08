@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Travel Hub - Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Travel Hub</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Packages</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="payment-box">
+    <h2>Complete Your Payment</h2>
+    <p class="amount-text">Amount to Pay: ₹<span id="payAmount">0</span></p>
+
+    <label>Card Number</label>
+    <input type="text" placeholder="xxxx xxxx xxxx xxxx" required>
+
+    <label>Card Holder Name</label>
+    <input type="text" placeholder="Enter Name" required>
+
+    <label>Expiry Date</label>
+    <input type="text" placeholder="MM/YY" required>
+
+    <label>CVV</label>
+    <input type="password" placeholder="***" required>
+
+    <button onclick="payNow()">Pay Now</button>
+</section>
+
+<script>
+// Get amount from booking page
+let amount = new URLSearchParams(window.location.search).get("amount");
+document.getElementById("payAmount").innerText = amount;
+
+// Redirect to success page
+function payNow() {
+    window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>

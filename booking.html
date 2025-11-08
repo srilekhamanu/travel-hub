@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Travel Hub - Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Travel Hub</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Packages</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="booking-container">
+    <h2>Book Your Trip</h2>
+
+    <label>Choose Type</label>
+    <select id="type" onchange="showOptions()">
+        <option value="destination">Destination</option>
+        <option value="package">Package</option>
+    </select>
+
+    <form oninput="calculateAdvance()">
+
+        <!-- DESTINATION DROPDOWN -->
+        <div id="destination-box">
+            <label>Select Destination</label>
+            <select id="destination" onchange="calculateAdvance()">
+                <option value="6999">Goa (₹6,999)</option>
+                <option value="8999">Manali (₹8,999)</option>
+                <option value="7499">Kerala (₹7,499)</option>
+                <option value="11999">Kashmir (₹11,999)</option>
+                <option value="6499">Ooty (₹6,499)</option>
+                <option value="13999">Andaman (₹13,999)</option>
+                <option value="7999">Coorg (₹7,999)</option>
+                <option value="9999">Darjeeling (₹9,999)</option>
+                <option value="5999">Rishikesh (₹5,999)</option>
+            </select>
+        </div>
+
+        <!-- PACKAGE DROPDOWN -->
+        <div id="package-box" style="display:none;">
+            <label>Select Package</label>
+            <select id="package" onchange="calculateAdvance()">
+                <option value="6999">Goa Budget Trip (₹6,999)</option>
+                <option value="8999">Manali Budget Trip (₹8,999)</option>
+                <option value="7499">Kerala Budget Trip (₹7,499)</option>
+                <option value="19499">Manali Family Tour (₹19,499)</option>
+                <option value="17799">Ooty Group Package (₹17,799)</option>
+                <option value="20999">Rajasthan Family Trip (₹20,999)</option>
+                <option value="55999">Maldives Luxury Trip (₹55,999)</option>
+                <option value="48999">Kashmir Luxury Stay (₹48,999)</option>
+                <option value="24999">Manali Luxury Escape (₹24,999)</option>
+            </select>
+        </div>
+
+        <label>Number of People</label>
+        <input type="number" id="people" value="1" min="1">
+
+        <label>Total Price</label>
+        <input type="text" id="total" disabled>
+
+        <label>Advance to Pay (30%)</label>
+        <input type="text" id="advance" disabled>
+
+        <button type="button" onclick="goToPayment()">Proceed to Payment</button>
+    </form>
+</section>
+
+<script>
+function showOptions() {
+    let type = document.getElementById("type").value;
+    document.getElementById("destination-box").style.display = type === "destination" ? "block" : "none";
+    document.getElementById("package-box").style.display = type === "package" ? "block" : "none";
+    calculateAdvance();
+}
+
+function calculateAdvance() {
+    let type = document.getElementById("type").value;
+    let price = type === "destination" ? document.getElementById("destination").value : document.getElementById("package").value;
+
+    let people = document.getElementById("people").value;
+    let total = price * people;
+    let advance = total * 0.30;
+
+    document.getElementById("total").value = "₹" + total;
+    document.getElementById("advance").value = "₹" + advance;
+}
+
+function goToPayment() {
+    let advanceAmount = document.getElementById("advance").value.replace("₹", "");
+    window.location.href = "payment.html?amount=" + advanceAmount;
+}
+
+calculateAdvance();
+</script>
+
+</body>
+</html>

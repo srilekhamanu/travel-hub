@@ -1,0 +1,724 @@
+/* === General Styling === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f7faff;
+  color: #333;
+}
+
+/* === Header === */
+header {
+  background-color: #0099cc;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+}
+
+/* === Hero Section === */
+.hero {
+  background-image: url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 150px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero button {
+  background-color: white;
+  color: #0099cc;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background-color: #e6f7ff;
+}
+
+/* === Destinations Section === */
+.destinations {
+  padding: 60px 10%;
+  text-align: center;
+}
+
+.destinations h2 {
+  font-size: 28px;
+  color: #0099cc;
+  margin-bottom: 40px;
+}
+
+.places {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.place-card {
+  background-color: white;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.place-card img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+}
+
+.place-card h3 {
+  color: #0099cc;
+  margin-top: 12px;
+}
+
+.place-card p {
+  padding: 0 15px 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+.place-card:hover {
+  transform: translateY(-5px);
+}
+
+/* === Page Title Section (for Destinations / Packages / Contact) === */
+.page-title {
+  text-align: center;
+  background-color: #e6f7ff;
+  padding: 50px 0;
+}
+
+.page-title h2 {
+  font-size: 30px;
+  color: #0099cc;
+}
+
+/* === Category Filter Buttons (Packages Page) === */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.filter-btn {
+  background: #ddd;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #0099cc;
+  color: white;
+}
+
+/* === Package Cards === */
+.package-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 0 10%;
+}
+
+.package-card {
+  background-color: white;
+  border-radius: 10px;
+  width: 280px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.package-card img {
+  width: 100%;
+  height: 170px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.package-card h3 {
+  color: #0099cc;
+  margin-bottom: 8px;
+}
+
+.package-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.package-card span {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #ff0066;
+}
+
+.package-card button {
+  background-color: #0099cc;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.package-card button:hover {
+  background-color: #0077a3;
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+}
+
+/* === Contact Page === */
+.contact {
+  text-align: center;
+  padding: 60px 10%;
+}
+
+.contact h2 {
+  color: #0099cc;
+  margin-bottom: 25px;
+}
+
+form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  font-size: 14px;
+}
+
+button {
+  background-color: #0099cc;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0077a3;
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  nav a {
+    margin: 8px;
+  }
+
+  .places, .package-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+/* ==== Booking Page Styling ==== */
+
+.booking-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef6ff;
+    padding: 60px 20px;
+}
+
+.booking-container {
+    width: 420px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+.booking-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #005fcc;
+}
+
+.booking-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-container label {
+    font-weight: 600;
+    color: #333;
+}
+
+.booking-container input,
+.booking-container select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+    outline: none;
+}
+
+.book-btn {
+    padding: 12px;
+    background: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.book-btn:hover {
+    background: #005bcc;
+}
+.booking-container, .payment-box, .success {
+  width: 400px;
+  margin: 60px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.booking-container input, select {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.payment-box img {
+  margin: 20px 0;
+}
+
+.success h1 {
+  color: green;
+}
+.payment-card {
+    width: 420px;
+    padding: 20px;
+    margin: 80px auto;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.12);
+    font-family: Arial, sans-serif;
+}
+
+.payment-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.payment-row.highlight {
+    font-weight: bold;
+    font-size: 18px;
+    color: #005e8a;
+}
+.success-box {
+    text-align: center;
+    margin: 120px auto;
+    max-width: 500px;
+}
+
+.success-box h1 {
+    margin-bottom: 10px;
+    color: green;
+}
+
+.go-home {
+    padding: 12px 20px;
+    background: #0077ff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.go-home:hover {
+    background: #005ec4;
+}
+.destinations-section {
+    text-align: center;
+    padding: 50px 0;
+}
+
+.destinations-section h2 {
+    font-size: 28px;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    color: #0c2d48;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 80%;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid #ddd;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0;
+    font-size: 20px;
+    color: #0c2d48;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .card-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.card-container a.card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+/* === General Page Styling === */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+/* === Header === */
+header {
+    background-color: #0099cc;
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+/* === Destination Details Section === */
+.destination-details {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Image Styling */
+/* Image Styling for Goa Page */
+.destination-details img {
+    width: 100%; /* Ensures it takes up the full width */
+    max-width: 600px; /* Optional: Maximum width of the image */
+    height: 300px; /* Set a fixed height */
+    object-fit: cover; /* Ensures the image doesn't stretch and maintains the aspect ratio */
+    border-radius: 10px; /* Optional: rounded corners */
+    margin-bottom: 20px; /* Adds some space below the image */
+    display: block; /* Centers the image */
+    margin-left: auto; /* Centers horizontally */
+    margin-right: auto; /* Centers horizontally */
+}
+
+
+
+/* === Destination Text === */
+.destination-details h2 {
+    font-size: 32px;
+    color: #0099cc;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.destination-details p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 30px;
+}
+
+.destination-details h3 {
+    font-size: 24px;
+    color: #0099cc;
+    margin-bottom: 10px;
+}
+
+/* === Booking Button === */
+.destination-details button {
+    background-color: #0099cc;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    display: block;
+    margin: 0 auto;
+    transition: 0.3s;
+}
+
+.destination-details button:hover {
+    background-color: #007bb5;
+}
+
+/* === Footer Styling === */
+footer {
+    background-color: #0099cc;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    
+    .destination-details {
+        padding: 15px;
+    }
+
+    .destination-details h2 {
+        font-size: 28px;
+    }
+
+    .destination-details p {
+        font-size: 14px;
+    }
+}
+.contact-section {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.contact-section h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #0099cc;
+}
+
+.contact-section p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+/* === Contact Box Styling === */
+.contact-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.contact-box form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-box input,
+.contact-box textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+}
+
+.contact-box button {
+    background-color: #0099cc;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.contact-box button:hover {
+    background-color: #007bb5;
+}
+
+/* === Contact Information Box === */
+.contact-info {
+    flex: 1;
+    background-color: #f1f1f1;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.contact-info h3 {
+    font-size: 22px;
+    color: #0099cc;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    font-size: 16px;
+    color: #555;
+    margin: 5px 0;
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 60px 20px;
+    }
+
+    .contact-box {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-box form {
+        width: 100%;
+    }
+
+    .contact-info {
+        margin-top: 30px;
+        width: 100%;
+    }
+}
+/* === Success Message === */
+.success-message {
+    background-color: #f7ffeb;
+    color: #4caf50;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.success-message h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.success-message p {
+    font-size: 18px;
+}
+
